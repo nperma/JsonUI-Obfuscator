@@ -627,7 +627,7 @@ fileInput.addEventListener('change', (ev)=>{ const f = ev.target.files && ev.tar
 
 function stringifyWithFloat(obj,arg1,arg2) {
   return JSON.stringify(obj, (key, value) => {
-    if (typeof value === "number" && Number.isInteger(value) && String(value).indexOf('.') === -1) {
+    if (["size","offset"].includes(key) && typeof value === "number" && Number.isInteger(value) && String(value).indexOf('.') === -1) {
       return value.toFixed(1);
     }
     return value;
